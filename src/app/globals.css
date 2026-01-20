@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-playfair), serif;
+  --font-sans: var(--font-lato), sans-serif;
+
+  /* Semantic Palette */
+  --color-bg-primary: #FAF6F0;
+  --color-bg-secondary: #E8DCC8;
+  --color-bg-accent: #A3A88B;
+
+  --color-text-title: #3B2A1A;
+  --color-text-body: #2A1E15;
+  --color-text-muted: #6E6259;
+
+  --color-cta-primary: #D4A84F;
+  --color-cta-hover: #C98B2B;
+  --color-cta-text: #FAF6F0;
+
+  /* Brand Scale (Mapped for compatibility) */
+  --color-brand-50: #FAF6F0;
+  --color-brand-100: #F2EBE5;
+  --color-brand-200: #E8DCC8;
+  --color-brand-300: #C5C8B0;
+  --color-brand-400: #A3A88B;
+  --color-brand-500: #D4A84F;
+  --color-brand-600: #C98B2B;
+  --color-brand-700: #6E6259;
+  --color-brand-800: #3B2A1A;
+  --color-brand-900: #2A1E15;
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .bg-noise {
+    position: relative;
+  }
+  
+  .bg-noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.15;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .bg-vignette-light {
+    background: radial-gradient(circle at center, var(--color-bg-primary) 0%, #E6DEC8 100%);
+  }
+
+  .bg-vignette-dark {
+    background: radial-gradient(circle at center, var(--color-bg-secondary) 0%, #C5BFA0 100%);
+  }
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-body);
+}
